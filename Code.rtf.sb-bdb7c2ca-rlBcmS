@@ -1,0 +1,185 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2821
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fnil\fcharset0 Menlo-Regular;}
+{\colortbl;\red255\green255\blue255;\red255\green255\blue255;\red227\green255\blue255;\red72\green139\blue206;
+\red203\green203\blue202;\red194\green125\blue100;\red88\green137\blue67;\red167\green197\blue151;\red202\green202\blue202;
+}
+{\*\expandedcolortbl;;\cssrgb\c100000\c100000\c99971;\cssrgb\c91098\c100000\c100000;\cssrgb\c34356\c61927\c84545;
+\cssrgb\c83411\c83411\c83099;\cssrgb\c80765\c56762\c46655;\cssrgb\c41436\c59847\c32956;\cssrgb\c71061\c80852\c65647;\cssrgb\c83137\c83137\c83137;
+}
+\paperw11900\paperh16840\margl1440\margr1440\vieww11520\viewh8400\viewkind0
+\deftab720
+\pard\pardeftab720\partightenfactor0
+
+\f0\fs24 \cf2 \cb3 \expnd0\expndtw0\kerning0
+\outl0\strokewidth0 \strokec4 using\cf2 \cb3 \strokec5  System;\
+\cf2 \cb3 \strokec4 using\cf2 \cb3 \strokec5  System.Collections.Generic;\
+\cf2 \cb3 \strokec4 using\cf2 \cb3 \strokec5  System.IO;\
+\cf2 \cb3 \strokec4 using\cf2 \cb3 \strokec5  System.Runtime.CompilerServices;\
+\
+\cf2 \cb3 \strokec4 namespace\cf2 \cb3 \strokec5  Hangman\
+\{\
+    \cf2 \cb3 \strokec4 class\cf2 \cb3 \strokec5  Game\
+    \{\
+        \cf2 \cb3 \strokec4 public\cf2 \cb3 \strokec5  \cf2 \cb3 \strokec4 string\cf2 \cb3 \strokec5  secret = \cf2 \cb3 \strokec6 " "\cf2 \cb3 \strokec5 ;  \cf2 \cb3 \strokec7 // Secret word\cf2 \cb3 \strokec5 \
+        \cf2 \cb3 \strokec4 public\cf2 \cb3 \strokec5  \cf2 \cb3 \strokec4 bool\cf2 \cb3 \strokec5  gameover = \cf2 \cb3 \strokec4 false\cf2 \cb3 \strokec5 ;\
+        \cf2 \cb3 \strokec4 public\cf2 \cb3 \strokec5  \cf2 \cb3 \strokec4 int\cf2 \cb3 \strokec5  RemainingMoves = \cf2 \cb3 \strokec8 6\cf2 \cb3 \strokec5 ; \cf2 \cb3 \strokec7 // Number of allowed wrong guesses\cf2 \cb3 \strokec5 \
+        \cf2 \cb3 \strokec4 public\cf2 \cb3 \strokec5  List<\cf2 \cb3 \strokec4 char\cf2 \cb3 \strokec5 > wrongGuesses = \cf2 \cb3 \strokec4 new\cf2 \cb3 \strokec5  List<\cf2 \cb3 \strokec4 char\cf2 \cb3 \strokec5 >(); \cf2 \cb3 \strokec7 // Track wrong guesses\cf2 \cb3 \strokec5 \
+        \cf2 \cb3 \strokec4 public\cf2 \cb3 \strokec5  \cf2 \cb3 \strokec4 char\cf2 \cb3 \strokec5 [] guessLetters; \cf2 \cb3 \strokec7 // Array to hold guessed letters\cf2 \cb3 \strokec5 \
+        \cf2 \cb3 \strokec4 private\cf2 \cb3 \strokec5  List<\cf2 \cb3 \strokec4 string\cf2 \cb3 \strokec5 > WordDictionary; \cf2 \cb3 \strokec7 // List to hold possible words\cf2 \cb3 \strokec5 \
+        \cf2 \cb3 \strokec4 public\cf2 \cb3 \strokec5  \cf2 \cb3 \strokec4 char\cf2 \cb3 \strokec5  playerGuess;\
+\
+        \cf2 \cb3 \strokec4 public\cf2 \cb3 \strokec5  \cf2 \cb3 \strokec4 string\cf2 \cb3 \strokec5  GenerateRandomWord()\
+        \{\
+            Random random = \cf2 \cb3 \strokec4 new\cf2 \cb3 \strokec5  Random();\
+            \cf2 \cb3 \strokec4 int\cf2 \cb3 \strokec5  index = random.Next(WordDictionary.Count);\
+            \cf2 \cb3 \strokec4 return\cf2 \cb3 \strokec5  WordDictionary[index];\
+        \}\
+\
+        \cf2 \cb3 \strokec4 private\cf2 \cb3 \strokec5  \cf2 \cb3 \strokec4 void\cf2 \cb3 \strokec5  LoadWordDictionary()\
+        \{\
+            WordDictionary = \cf2 \cb3 \strokec4 new\cf2 \cb3 \strokec5  List<\cf2 \cb3 \strokec4 string\cf2 \cb3 \strokec5 >();\
+            \cf2 \cb3 \strokec4 try\cf2 \cb3 \strokec5 \
+            \{\
+                WordDictionary = \cf2 \cb3 \strokec4 new\cf2 \cb3 \strokec5  List<\cf2 \cb3 \strokec4 string\cf2 \cb3 \strokec5 >(File.ReadAllLines(\cf2 \cb3 \strokec6 "words.txt"\cf2 \cb3 \strokec5 ));\
+            \}\
+            \cf2 \cb3 \strokec4 catch\cf2 \cb3 \strokec5  (Exception)\
+            \{\
+                Console.WriteLine(\cf2 \cb3 \strokec6 "Error loading dictionary file."\cf2 \cb3 \strokec5 );\
+            \}\
+        \}\
+\
+\pard\pardeftab720\partightenfactor0
+\cf2 \cb3 \strokec7         // Method to check and update letters in the word\cf2 \cb3 \strokec5 \
+        \cf2 \cb3 \strokec4 public\cf2 \cb3 \strokec5  \cf2 \cb3 \strokec4 void\cf2 \cb3 \strokec5  CheckLetterAgainstWord(\cf2 \cb3 \strokec4 char\cf2 \cb3 \strokec5  playerGuess)\
+        \{\
+            \cf2 \cb3 \strokec4 bool\cf2 \cb3 \strokec5  found = \cf2 \cb3 \strokec4 false\cf2 \cb3 \strokec5 ;\
+\
+\cf2 \cb3 \strokec7             // Loop through the word and check each letter\cf2 \cb3 \strokec5 \
+            \cf2 \cb3 \strokec4 for\cf2 \cb3 \strokec5  (\cf2 \cb3 \strokec4 int\cf2 \cb3 \strokec5  i = \cf2 \cb3 \strokec8 0\cf2 \cb3 \strokec5 ; i < secret.Length; i++)\
+            \{\
+                \cf2 \cb3 \strokec4 if\cf2 \cb3 \strokec5  (secret[i] == Char.ToUpper(playerGuess))  \cf2 \cb3 \strokec7 // Compare guess to the word (case-insensitive)\cf2 \cb3 \strokec5 \
+                \{\
+                    \cf2 \cb3 \strokec4 if\cf2 \cb3 \strokec5 (guessLetters.Contains(playerGuess))\
+                    \{\
+                        Console.WriteLine(\cf2 \cb3 \strokec6 "Letter already guessed! Guess again."\cf2 \cb3 \strokec5 );\
+                    \}\
+                    guessLetters[i] = secret[i];  \cf2 \cb3 \strokec7 // Update the guessed letter in the array\cf2 \cb3 \strokec5 \
+                    found = \cf2 \cb3 \strokec4 true\cf2 \cb3 \strokec5 ;\
+                \}\
+            \}\
+\
+\cf2 \cb3 \strokec7             // If the guess is incorrect, decrease remaining moves and add to wrong guesses list\cf2 \cb3 \strokec5 \
+            \cf2 \cb3 \strokec4 if\cf2 \cb3 \strokec5  (found==\cf2 \cb3 \strokec4 false\cf2 \cb3 \strokec5 )\
+            \{\
+                \{  \
+               \
+                    \cf2 \cb3 \strokec4 if\cf2 \cb3 \strokec5  (wrongGuesses.Contains(Char.ToUpper(playerGuess)))\
+                    \{\
+                        Console.WriteLine(\cf2 \cb3 \strokec6 "Incorrect letter already guessed. Guess again!"\cf2 \cb3 \strokec5 );\
+                    \}\
+                    \cf2 \cb3 \strokec4 else\cf2 \cb3 \strokec5 \
+                    \{\
+                       RemainingMoves--;\
+                      wrongGuesses.Add(Char.ToUpper(playerGuess));\
+                    \}\
+                \}\
+            \}\
+        \
+       \}\
+\
+        \cf2 \cb3 \strokec4 public\cf2 \cb3 \strokec5  \cf2 \cb3 \strokec4 bool\cf2 \cb3 \strokec5  CheckIfWon()\
+        \{\
+            \cf2 \cb3 \strokec4 return\cf2 \cb3 \strokec5  !\cf2 \cb3 \strokec4 new\cf2 \cb3 \strokec5  \cf2 \cb3 \strokec4 string\cf2 \cb3 \strokec5 (guessLetters).Contains(\cf2 \cb3 \strokec6 '_'\cf2 \cb3 \strokec5 );  \cf2 \cb3 \strokec7 // Check if there are any remaining underscores\cf2 \cb3 \strokec5 \
+        \}\
+\
+        \cf2 \cb3 \strokec4 public\cf2 \cb3 \strokec5  Game()\
+        \{\
+            LoadWordDictionary();\
+            secret = GenerateRandomWord();\
+            secret= \cf2 \cb3 \strokec6 "SWEET"\cf2 \cb3 \strokec5 ;\
+            guessLetters = \cf2 \cb3 \strokec4 new\cf2 \cb3 \strokec5  \cf2 \cb3 \strokec4 char\cf2 \cb3 \strokec5 [secret.Length];\
+\
+\cf2 \cb3 \strokec7             // Initialize the guessLetters array with underscores\cf2 \cb3 \strokec5 \
+            \cf2 \cb3 \strokec4 for\cf2 \cb3 \strokec5  (\cf2 \cb3 \strokec4 int\cf2 \cb3 \strokec5  i = \cf2 \cb3 \strokec8 0\cf2 \cb3 \strokec5 ; i < guessLetters.Length; i++)\
+            \{\
+                guessLetters[i] = \cf2 \cb3 \strokec6 '_'\cf2 \cb3 \strokec5 ;\
+            \}\
+            Console.WriteLine(\cf2 \cb3 \strokec6 "The word has been selected."\cf2 \cb3 \strokec5 );\
+        \}\
+\
+        \cf2 \cb3 \strokec4 public\cf2 \cb3 \strokec5  \cf2 \cb3 \strokec4 string\cf2 \cb3 \strokec5  DrawBody()\
+        \{\
+            \cf2 \cb3 \strokec4 string\cf2 \cb3 \strokec5  body = \cf2 \cb3 \strokec6 "Hangman: "\cf2 \cb3 \strokec5 ;\
+            \cf2 \cb3 \strokec4 switch\cf2 \cb3 \strokec5  (RemainingMoves)\
+            \{\
+    \
+                \cf2 \cb3 \strokec4 case\cf2 \cb3 \strokec5  \cf2 \cb3 \strokec8 5\cf2 \cb3 \strokec5 :\
+                    body += \cf2 \cb3 \strokec6 "\\n O"\cf2 \cb3 \strokec5 ;\
+                    \cf2 \cb3 \strokec4 break\cf2 \cb3 \strokec5 ;\
+\
+                \cf2 \cb3 \strokec4 case\cf2 \cb3 \strokec5  \cf2 \cb3 \strokec8 4\cf2 \cb3 \strokec5 :\
+                    body += \cf2 \cb3 \strokec6 "\\n  O \\n -"\cf2 \cb3 \strokec5 ;\
+                    \cf2 \cb3 \strokec4 break\cf2 \cb3 \strokec5 ;\
+                \cf2 \cb3 \strokec4 case\cf2 \cb3 \strokec5  \cf2 \cb3 \strokec8 3\cf2 \cb3 \strokec5 :\
+                    body +=\cf2 \cb3 \strokec6 "\\n  O \\n -|"\cf2 \cb3 \strokec5 ;\
+                    \cf2 \cb3 \strokec4 break\cf2 \cb3 \strokec5 ;\
+                \cf2 \cb3 \strokec4 case\cf2 \cb3 \strokec5  \cf2 \cb3 \strokec8 2\cf2 \cb3 \strokec5 :\
+                    body += \cf2 \cb3 \strokec6 "\\n  O \\n -|- "\cf2 \cb3 \strokec5 ;\
+                    \cf2 \cb3 \strokec4 break\cf2 \cb3 \strokec5 ;\
+                \cf2 \cb3 \strokec4 case\cf2 \cb3 \strokec5  \cf2 \cb3 \strokec8 1\cf2 \cb3 \strokec5 :\
+                    body += \cf2 \cb3 \strokec6 "\\n  O \\n -|- \\n | "\cf2 \cb3 \strokec5 ;\
+                    \cf2 \cb3 \strokec4 break\cf2 \cb3 \strokec5 ;\
+                \cf2 \cb3 \strokec4 case\cf2 \cb3 \strokec5  \cf2 \cb3 \strokec8 0\cf2 \cb3 \strokec5 : \
+                    body+= \cf2 \cb3 \strokec6 "\\n  O \\n -|- \\n | |"\cf2 \cb3 \strokec5 ;\
+                    \cf2 \cb3 \strokec4 break\cf2 \cb3 \strokec5 ;\
+                \cf2 \cb3 \strokec4 default\cf2 \cb3 \strokec5 :\
+                    body += \cf2 \cb3 \strokec6 " "\cf2 \cb3 \strokec5  ;\
+                    \
+                    \cf2 \cb3 \strokec4 break\cf2 \cb3 \strokec5 ;\
+            \}\
+            \cf2 \cb3 \strokec4 return\cf2 \cb3 \strokec5  body;\
+        \}\
+\
+\cf2 \cb3 \strokec7         // Display the game status (word progress, remaining moves, wrong guesses, hangman body)\cf2 \cb3 \strokec5 \
+        \cf2 \cb3 \strokec4 public\cf2 \cb3 \strokec5  \cf2 \cb3 \strokec4 void\cf2 \cb3 \strokec5  DisplayGameStatus()\
+        \{\
+            \cf2 \cb3 \strokec4 string\cf2 \cb3 \strokec5  wordSoFar = \cf2 \cb3 \strokec4 new\cf2 \cb3 \strokec5  \cf2 \cb3 \strokec4 string\cf2 \cb3 \strokec5 (guessLetters);  \cf2 \cb3 \strokec7 // Convert guessLetters to a string for display\cf2 \cb3 \strokec5 \
+\
+            Console.WriteLine(\cf2 \cb3 \strokec6 $"Word: \{wordSoFar\}"\cf2 \cb3 \strokec5 );\
+            Console.WriteLine(\cf2 \cb3 \strokec6 $"Remaining Moves: \{RemainingMoves\}"\cf2 \cb3 \strokec5 );\
+            Console.WriteLine(\cf2 \cb3 \strokec6 $"Wrong guesses: \{\cf2 \cb3 \strokec4 string\cf2 \cb3 \strokec5 .\cf2 \cb3 \strokec6 Join(", ", wrongGuesses)\}"\cf2 \cb3 \strokec5 );\
+            Console.WriteLine(DrawBody());\
+        \}\
+    \}\
+\
+    \cf2 \cb3 \strokec4 class\cf2 \cb3 \strokec5  Program\
+    \{\
+        \cf2 \cb3 \strokec4 static\cf2 \cb3 \strokec5  \cf2 \cb3 \strokec4 void\cf2 \cb3 \strokec5  Main(\cf2 \cb3 \strokec4 string\cf2 \cb3 \strokec5 [] args)\
+        \{\
+            Game game = \cf2 \cb3 \strokec4 new\cf2 \cb3 \strokec5  Game();\
+            Console.WriteLine(\cf2 \cb3 \strokec6 "Welcome to Hangman!"\cf2 \cb3 \strokec5 );\
+\
+            \cf2 \cb3 \strokec4 while\cf2 \cb3 \strokec5  (!game.gameover && game.RemainingMoves > \cf2 \cb3 \strokec8 0\cf2 \cb3 \strokec5 )\
+            \{\
+                game.DisplayGameStatus();\
+\
+                Console.Write(\cf2 \cb3 \strokec6 "Enter a guess: "\cf2 \cb3 \strokec5 );\
+                \cf2 \cb3 \strokec4 char\cf2 \cb3 \strokec5  playerGuess = Console.ReadKey().KeyChar;\
+                Console.WriteLine();\cf2 \cb3 \strokec7 // separates text in terminal \cf2 \cb3 \strokec5 \
+                game.CheckLetterAgainstWord(playerGuess);\
+                \cf2 \cb3 \strokec4 if\cf2 \cb3 \strokec5  (game.CheckIfWon())\
+                \{\
+                    Console.WriteLine(); \cf2 \cb3 \strokec7 // separates text in terminal \cf2 \cb3 \strokec5 \
+                    Console.WriteLine(\cf2 \cb3 \strokec6 "\\n Congratulations! You won!"\cf2 \cb3 \strokec5 );\
+                    game.gameover = \cf2 \cb3 \strokec4 true\cf2 \cb3 \strokec5 ;\
+                \}\
+            \}\
+            \cf2 \cb3 \strokec4 if\cf2 \cb3 \strokec5  (game.RemainingMoves == \cf2 \cb3 \strokec8 0\cf2 \cb3 \strokec5 )\
+            \{\
+                game.DisplayGameStatus();\
+                Console.WriteLine(\cf2 \cb3 \strokec6 " Game Over! The word was: "\cf2 \cb3 \strokec5  + game.secret);\
+            \}\
+        \}\
+    \}\
+\}\cf9 \cb1 \strokec9 \
+}

@@ -1,0 +1,14 @@
+/Users/emma/Library/CloudStorage/OneDrive-Personal/A-Levels/Computer Studies/C#/Hangman/bin/Debug/net8.0/Hangman
+/Users/emma/Library/CloudStorage/OneDrive-Personal/A-Levels/Computer Studies/C#/Hangman/bin/Debug/net8.0/Hangman.deps.json
+/Users/emma/Library/CloudStorage/OneDrive-Personal/A-Levels/Computer Studies/C#/Hangman/bin/Debug/net8.0/Hangman.runtimeconfig.json
+/Users/emma/Library/CloudStorage/OneDrive-Personal/A-Levels/Computer Studies/C#/Hangman/bin/Debug/net8.0/Hangman.dll
+/Users/emma/Library/CloudStorage/OneDrive-Personal/A-Levels/Computer Studies/C#/Hangman/bin/Debug/net8.0/Hangman.pdb
+/Users/emma/Library/CloudStorage/OneDrive-Personal/A-Levels/Computer Studies/C#/Hangman/obj/Debug/net8.0/Hangman.GeneratedMSBuildEditorConfig.editorconfig
+/Users/emma/Library/CloudStorage/OneDrive-Personal/A-Levels/Computer Studies/C#/Hangman/obj/Debug/net8.0/Hangman.AssemblyInfoInputs.cache
+/Users/emma/Library/CloudStorage/OneDrive-Personal/A-Levels/Computer Studies/C#/Hangman/obj/Debug/net8.0/Hangman.AssemblyInfo.cs
+/Users/emma/Library/CloudStorage/OneDrive-Personal/A-Levels/Computer Studies/C#/Hangman/obj/Debug/net8.0/Hangman.csproj.CoreCompileInputs.cache
+/Users/emma/Library/CloudStorage/OneDrive-Personal/A-Levels/Computer Studies/C#/Hangman/obj/Debug/net8.0/Hangman.dll
+/Users/emma/Library/CloudStorage/OneDrive-Personal/A-Levels/Computer Studies/C#/Hangman/obj/Debug/net8.0/refint/Hangman.dll
+/Users/emma/Library/CloudStorage/OneDrive-Personal/A-Levels/Computer Studies/C#/Hangman/obj/Debug/net8.0/Hangman.pdb
+/Users/emma/Library/CloudStorage/OneDrive-Personal/A-Levels/Computer Studies/C#/Hangman/obj/Debug/net8.0/Hangman.genruntimeconfig.cache
+/Users/emma/Library/CloudStorage/OneDrive-Personal/A-Levels/Computer Studies/C#/Hangman/obj/Debug/net8.0/ref/Hangman.dll
